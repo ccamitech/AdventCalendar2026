@@ -1,21 +1,13 @@
-#include "HomeScreen.cpp"
-#include "Wordle.cpp"
-#include "WordleScreen.cpp"
+#include <iostream>
+#include <string>
+#include <vector>
 
-
-using namespace std;
-
-
-
+#include "raylib.h"
+#include "HomeScreen.h"
 
 int main() {
-   HomeScreen homescreen;
+    HomeScreen h = HomeScreen();
+    h.CreateHomeScreen();
 
-
-   homescreen.CreateHomeScreen();
-
-
-   return 0;
-
-
+    return 0;
 }
