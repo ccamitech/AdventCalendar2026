@@ -5,6 +5,7 @@
 #include "Wordle.h"
 using namespace std;
 
+
 Wordle::Wordle(){
     gameOver = false;
     won = false;
@@ -12,6 +13,7 @@ Wordle::Wordle(){
     GetAllowedWords();
     WordsToList(); // open input file and put into a vector
 }
+
 
 // Not used on front end --> used in terminal
 void Wordle::RunGame(){
@@ -35,6 +37,7 @@ void Wordle::RunGame(){
     }
 }
 
+
 int Wordle::GetAllowedWords(){
     ifstream inFS;
     string word;
@@ -54,8 +57,10 @@ int Wordle::GetAllowedWords(){
     }
     inFS.close();
 
+
     return 0;
 }
+
 
 int Wordle::WordsToList(){ // gets words from the txt file into a vector
     ifstream inFS;
@@ -71,8 +76,10 @@ int Wordle::WordsToList(){ // gets words from the txt file into a vector
     }
     inFS.close();
 
+
     return 0;
 }
+
 
 // Prints out all the possible words in the vector (for testing purposes)
 void Wordle::GetWords(){
@@ -81,17 +88,21 @@ void Wordle::GetWords(){
     }
 }
 
+
 // Chooses a word from the vector and removes it from the vector
 string Wordle::GetWord(){
     srand(time(0)); // current time is seed
     int random = rand() % possible_words.size();
     answer = possible_words.at(random);
 
+
     // 12/11/26 11:38 AM - used this resource for erase https://www.geeksforgeeks.org/cpp/vector-erase-in-cpp-stl/
     possible_words.erase(possible_words.begin() + random);
 
+
     return answer;
 }
+
 
 void Wordle::SubmitGuess(string input) {
     for (int i = 0; i < input.size(); i++){ // Make all letters caps
@@ -101,6 +112,7 @@ void Wordle::SubmitGuess(string input) {
     guesses.push_back(input);
     currentGuess = input;
 }
+
 
 // ONLY FOR INTERACTING WITH WORDLE IN TERMINAL
 void Wordle::SubmitGuess(){
@@ -121,9 +133,11 @@ void Wordle::SubmitGuess(){
         input.at(i) = toupper(input.at(i));
     }
 
+
     currentGuess = input;
     guesses.push_back(currentGuess);
 }
+
 
 vector<string> Wordle::CheckGuess(){
     // First Check - determines the initial color of the letter based on the answer
@@ -141,6 +155,7 @@ vector<string> Wordle::CheckGuess(){
         }
     }
 
+
     /*  Second Check - if two of the letters in guess are the same and only one of them is in the actual word,
         change this conditional so that if one is green, change the one not green to gray
         or if both aren't the green placement, change the later instance of the letter to gray */
@@ -151,6 +166,7 @@ vector<string> Wordle::CheckGuess(){
             
             if ((currentGuess.at(i) == currentGuess.at(j)) && (sol.find(letter) != string::npos)){  // if same letter in guess
                 sol.at(answer.find(letter)) = '-'; // replace first instance of letter with '-'
+
 
                 if (sol.find(letter) == string::npos){ // check if any repeats in local copy of answer
                     if (color_score.at(i) == "green" || (color_score.at(i) == "red" && color_score.at(j) == "red")){
@@ -163,10 +179,12 @@ vector<string> Wordle::CheckGuess(){
         }
     }
 
+
     for (int i = 0; i < color_score.size(); i++){
         cout << color_score.at(i) << " ";
     }
     cout << endl;
+
 
     for (int i = 0; i < currentGuess.length(); i++){
         int alphabet_index = currentGuess.at(i) - 65;
@@ -177,17 +195,21 @@ vector<string> Wordle::CheckGuess(){
     return color_score; // will tell the UI the colors
 }
 
+
 bool Wordle::CheckWordListsAccessed(){
     return (allowed_words.size() > 0 && possible_words.size() > 0);
 }
+
 
 bool Wordle::CheckGuessLen(string input){
     return (input.length() == WORD_LENGTH);
 }
 
+
 bool Wordle::CheckGuessIsWord(string input){
     return (allowed_words.find(input) != string::npos);
 }
+
 
 int Wordle::GetScore(){
     if (guesses.size() < MAX_ATTEMPTS){
@@ -196,21 +218,26 @@ int Wordle::GetScore(){
     return -1; // -1 means they did not solve it in the game
 }
 
+
 string Wordle::GetAnswer(){
     return answer;
 }
+
 
 int Wordle::GetWinCount(){
     return wins;
 }
 
+
 bool Wordle::WonGame(){
     return won;
 }
 
+
 bool Wordle::GameEnded(){
     return gameOver;
 }
+
 
 vector<string> Wordle::AlphabetsAccessed() {
     // printing out alphabet status
@@ -222,6 +249,6 @@ vector<string> Wordle::AlphabetsAccessed() {
     }
     cout << endl;
 
+
     return alphabet_status;
 }
-
