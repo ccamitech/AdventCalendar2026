@@ -1,9 +1,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
 #include "raylib.h"
-#include "Wordle.cpp"
-#include "HomeScreen.cpp"
+#include "HomeScreen.h"
 
 int main() {
     HomeScreen h = HomeScreen();
